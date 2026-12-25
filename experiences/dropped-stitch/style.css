@@ -1,0 +1,108 @@
+:root {
+  --wool: #0f5a38;
+  --label: #f3eee1;
+  --ink: #2a211b;
+  --thread: #a8161c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--wool);
+  color: var(--ink);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* A woven label, sewn on at both ends. script.js centres it below the scene. */
+main {
+  position: fixed;
+  bottom: var(--label-bottom, 12px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 0.75rem 2rem;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(0deg, rgb(120 95 60 / 7%) 0 1px, transparent 1px 3px),
+    var(--label);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 40%), 0 4px 10px rgb(0 0 0 / 35%);
+  text-align: center;
+}
+
+main::before,
+main::after {
+  content: '';
+  position: absolute;
+  inset-block: 6px;
+  border-left: 2px dashed var(--thread);
+}
+
+main::before {
+  left: 8px;
+}
+
+main::after {
+  right: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+p {
+  margin: 0.125rem 0 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+a {
+  display: inline-block;
+  padding: 0.125rem 0.25rem;
+  color: var(--thread);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--thread);
+  outline-offset: 2px;
+}
+
+/* Short screens: a flatter label leaves more room for the knitting. */
+@media (max-height: 480px) {
+  main {
+    padding-block: 0.375rem;
+  }
+
+  p {
+    display: none;
+  }
+}
+
+/* Without WebGL there is no fabric, so the label carries the page. */
+.no-webgl main {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}

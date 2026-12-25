@@ -1,0 +1,10 @@
+{
+  "title": "Dropped Stitch",
+  "description": "A knitted sweater where the snow piles up into a 404, until a parade of cable cats, cookies and web crawlers marches it away. Stir up more snow, or poke the marchers.",
+  "category": "animated",
+  "tags": ["knitting", "winter", "snow", "pixel-art", "webgl"],
+  "interaction": ["passive", "mouse", "touch", "keyboard"],
+  "author": { "name": "Hossein Shahyari", "url": "https://shahyari.com" },
+  "date": "2026-12-25",
+  "thumbnail": "thumbnail.webp"
+}
